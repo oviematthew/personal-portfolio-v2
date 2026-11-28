@@ -125,7 +125,7 @@
       "GitHub Actions"
     ],
     "description": "Clipboard history for Mac and Windows. Everything you copy is saved to a local file, one shortcut away.",
-    "longDescription": "Keepsy sits in the menu bar or system tray and saves everything you copy to a plain JSON file on your computer. Press ⌘⇧V (Ctrl+Shift+V on Windows) in any app to search your history, then copy something again. No account, no cloud.\n\nIt recognises what you copied: colors show a swatch, links stay clickable, and code and JSON keep their formatting. Pinned clips stay at the top and never get cleared. Light and dark themes follow your system setting, or you can choose one from the window or the menu bar. GitHub Actions builds the .dmg and .exe on every tagged release, and a Next.js landing page with a live in-browser demo links straight to the latest downloads.",
+    "longDescription": "Keepsy sits in the menu bar or system tray and saves everything you copy to a plain JSON file on your computer. It opens as a native window with the system's close, minimize and expand buttons, and closing it keeps Keepsy running in the background. Press ⌘⇧V (Ctrl+Shift+V on Windows) in any app to search your history, then copy something again. No account, no cloud.\n\nIt recognises what you copied: colors show a swatch, links stay clickable, and code and JSON keep their formatting. Pinned clips stay at the top and never get cleared. Light and dark themes follow your system setting, or you can choose one from the window or the menu bar. GitHub Actions builds the .dmg and .exe on every tagged release, and a Next.js landing page with a live in-browser demo links straight to the latest downloads.",
     "featuredImage": "/media/projects/keepsy-featured.png",
     "images": [
       "/media/projects/page-images/keepsy-1.png",
@@ -135,8 +135,8 @@
       "/media/projects/page-images/keepsy-5.png"
     ],
     "imageCaptions": [
-      "Dark and light themes. Keepsy follows your system setting, or you can pick one",
-      "Landing page in dark mode, with a live demo: copy any text on the page and it appears in the window",
+      "Dark and light themes, in a native window with close, minimize and expand buttons",
+      "Landing page in dark mode, with a live demo of the app: copy any text on the page and it appears in the window",
       "The same page in light mode",
       "One shortcut opens Keepsy from any app",
       "History is stored in a plain clips.json file on your computer"
