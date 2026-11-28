@@ -17,12 +17,12 @@ const FOCUS = {
   "from-ashes": "50% 55%",
 };
 
-// Alternating 7/5 and 5/7 column spans give the grid rhythm while every frame keeps the same height.
-// The first project is the headline: full width and taller. The rest alternate 7/5 and 5/7.
-const SPAN = ["lg:col-span-12", "lg:col-span-7", "lg:col-span-5", "lg:col-span-5", "lg:col-span-7", "lg:col-span-7", "lg:col-span-5"];
+// Projects sit in pairs. Alternating 7/5 and 5/7 column spans give the grid rhythm
+// while every frame keeps the same height.
+const SPAN = ["lg:col-span-7", "lg:col-span-5", "lg:col-span-5", "lg:col-span-7"];
 
 function Card({ p, i, reduce }) {
-  const featured = i === 0;
+  const abovefold = i < 2;
   // gameplay gif is heavy, so it is only fetched the first time the card is hovered or focused
   const [playing, setPlaying] = useState(false);
   const [webm, setWebm] = useState(true);
@@ -41,7 +41,7 @@ function Card({ p, i, reduce }) {
         onPointerEnter={() => (p.video || p.gif) && setPlaying(true)}
         onFocus={() => (p.video || p.gif) && setPlaying(true)}
       >
-        <div className={`relative h-64 overflow-hidden rounded-3xl border border-white/10 bg-[#0e0e0e] sm:h-80 ${featured ? "lg:h-[36rem]" : "lg:h-[26rem]"}`}>
+        <div className={`relative h-64 overflow-hidden rounded-3xl border border-white/10 bg-[#0e0e0e] sm:h-80 lg:h-[26rem]`}>
           <Image
             src={p.featuredImage}
             alt={`${p.name} project screenshot`}
@@ -49,7 +49,7 @@ function Card({ p, i, reduce }) {
             sizes="(min-width: 1024px) 58vw, 100vw"
             style={{ objectPosition: FOCUS[p.slug] ?? "top" }}
             className="object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
-            priority={featured}
+            priority={abovefold}
           />
           {playing &&
             (p.video && webm ? (
@@ -76,10 +76,10 @@ function Card({ p, i, reduce }) {
 
         <div className="mt-6 flex items-start justify-between gap-6">
           <div>
-            <h3 className={`font-semibold tracking-tighter transition-colors duration-300 group-hover:text-brand ${featured ? "text-4xl md:text-6xl" : "text-3xl md:text-4xl"}`}>
+            <h3 className="text-3xl font-semibold tracking-tighter transition-colors duration-300 group-hover:text-brand md:text-4xl">
               {p.name}
             </h3>
-            <p className={`mt-2 text-neutral-400 ${featured ? "max-w-2xl text-lg" : "max-w-md"}`}>{p.description}</p>
+            <p className="mt-2 max-w-md text-neutral-400">{p.description}</p>
             <p className="mt-3 text-sm text-neutral-500">{p.techStack.slice(0, 4).join(", ")}</p>
           </div>
           <ArrowUpRight

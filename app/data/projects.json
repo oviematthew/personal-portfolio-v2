@@ -114,115 +114,34 @@
     "galleryPreview": 5
   },
   {
-    "name": "Footy Teams",
-    "slug": "footy-teams",
-    "type": "web",
-    "jobType": "Hobby",
+    "name": "Keepsy",
+    "slug": "keepsy",
+    "type": "desktop",
+    "jobType": "Solo build",
     "techStack": [
+      "Electron",
       "Next.js",
-      "TypeScript",
-      "Tailwind CSS"
+      "JavaScript",
+      "GitHub Actions"
     ],
-    "description": "Turns a pasted player list into balanced pickup teams in one click, evened out by position and skill.",
-    "longDescription": "A client-side Next.js and TypeScript app. A constraint-based balancer spreads positions and 1-5 skill ratings across teams, so sides are even on paper, not just on headcount.\n\nResults reshuffle instantly and export as a shareable link or an image. No backend, deployed on Vercel.",
-    "featuredImage": "/media/projects/footy-teams-featured.png",
+    "description": "Clipboard history for Mac and Windows. Everything you copy is saved to a local file, one shortcut away.",
+    "longDescription": "Keepsy sits in the menu bar or system tray and saves everything you copy to a plain JSON file on your computer. Press ⌘⇧V (Ctrl+Shift+V on Windows) in any app to search your history, then copy something again. No account, no cloud.\n\nIt recognises what you copied: colors show a swatch, links stay clickable, and code and JSON keep their formatting. Pinned clips stay at the top and never get cleared. Light and dark themes follow your system setting, or you can choose one from the window or the menu bar. GitHub Actions builds the .dmg and .exe on every tagged release, and a Next.js landing page with a live in-browser demo links straight to the latest downloads.",
+    "featuredImage": "/media/projects/keepsy-featured.png",
     "images": [
-      "/media/projects/page-images/footy-teams-1.png",
-      "/media/projects/page-images/footy-teams-2.png"
+      "/media/projects/page-images/keepsy-1.png",
+      "/media/projects/page-images/keepsy-2.png",
+      "/media/projects/page-images/keepsy-3.png",
+      "/media/projects/page-images/keepsy-4.png",
+      "/media/projects/page-images/keepsy-5.png"
     ],
-    "live": "https://footyteams.vercel.app/",
-    "github": "https://github.com/oviematthew/footyteams",
-    "featured": true
-  },
-  {
-    "name": "Realtor Block",
-    "slug": "realtor-block",
-    "type": "web",
-    "jobType": "Hobby",
-    "techStack": [
-      "Next.js",
-      "Supabase",
-      "ShadCn",
-      "Tailwind CSS",
-      "Lucide React",
-      "Formik",
-      "Google Maps API",
-      "Clerk",
-      "Supabase PostgreSQL",
-      "Supabase Storage"
+    "imageCaptions": [
+      "Dark and light themes. Keepsy follows your system setting, or you can pick one",
+      "Landing page in dark mode, with a live demo: copy any text on the page and it appears in the window",
+      "The same page in light mode",
+      "One shortcut opens Keepsy from any app",
+      "History is stored in a plain clips.json file on your computer"
     ],
-    "description": "A full-stack listings platform with map search, agent accounts and media uploads.",
-    "longDescription": "Built on the Next.js App Router. Clerk handles auth, Supabase Postgres stores listings behind row-level security so agents can only edit their own, and Supabase Storage serves the media.\n\nSearch runs on the Google Maps and Places APIs with geocoded, filterable results.",
-    "featuredImage": "/media/projects/realtor-block-featured.png",
-    "images": [
-      "/media/projects/page-images/realtor-block-1.png",
-      "/media/projects/page-images/realtor-block-2.png",
-      "/media/projects/page-images/realtor-block-3.png",
-      "/media/projects/page-images/realtor-block-4.png",
-      "/media/projects/page-images/realtor-block-5.png",
-      "/media/projects/page-images/realtor-block-6.png",
-      "/media/projects/page-images/realtor-block-7.png",
-      "/media/projects/page-images/realtor-block-8.png",
-      "/media/projects/page-images/realtor-block-9.png",
-      "/media/projects/page-images/realtor-block-10.png",
-      "/media/projects/page-images/realtor-block-11.png",
-      "/media/projects/page-images/realtor-block-12.png",
-      "/media/projects/page-images/realtor-block-13.png"
-    ],
-    "live": "https://realtor-block.vercel.app",
-    "featured": true
-  },
-  {
-    "name": "Addict Wellness App",
-    "slug": "chattee-app",
-    "type": "mobile",
-    "jobType": "Hobby",
-    "techStack": [
-      "React Native",
-      "Firebase",
-      "Firestore",
-      "Gifted Chat",
-      "Firebase Auth",
-      "TailwindCSS",
-      "Headless UI"
-    ],
-    "description": "A recovery support app built around real-time chat and community.",
-    "longDescription": "A React Native app with Firebase Auth and Firestore. The data model is designed around low-latency messaging and community threads, with Gifted Chat powering the conversation UI.",
-    "featuredImage": "/media/projects/chatee-featured.png",
-    "images": [
-      "/media/projects/page-images/chattee-1.png",
-      "/media/projects/page-images/chattee-2.png",
-      "/media/projects/page-images/chattee-3.png",
-      "/media/projects/page-images/chattee-4.png",
-      "/media/projects/page-images/chattee-5.png",
-      "/media/projects/page-images/chattee-7.png",
-      "/media/projects/page-images/chattee-6.gif"
-    ],
-    "live": "https://github.com/oviematthew/chattee",
-    "featured": true
-  },
-  {
-    "name": "BOAS",
-    "slug": "boas",
-    "type": "web",
-    "jobType": "Full Time",
-    "techStack": [
-      "Shopify",
-      "Next.js",
-      "GraphQL",
-      "Typescript",
-      "Strapi",
-      "Liquid"
-    ],
-    "description": "Took a denim wholesaler from a Shopify theme to a headless storefront.",
-    "longDescription": "Started as the Shopify developer, owning the Liquid theme and a private Shopify app for operations the admin couldn't cover.\n\nThen transitioned the store to a headless stack with the team: Next.js on the frontend, Strapi for content and the Shopify Storefront API for catalog and checkout. Built the product pages, category listings and shared UI layer.",
-    "featuredImage": "/media/projects/boas-featured.png",
-    "images": [
-      "/media/projects/page-images/boas-1.png",
-      "/media/projects/page-images/boas-2.png"
-    ],
-    "live": "https://boas.co",
-    "featured": true
+    "github": "https://github.com/oviematthew/keepsy"
   },
   {
     "name": "Bedge Pictures",
@@ -290,6 +209,88 @@
     "galleryPreview": 4
   },
   {
+    "name": "Footy Teams",
+    "slug": "footy-teams",
+    "type": "web",
+    "jobType": "Hobby",
+    "techStack": [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS"
+    ],
+    "description": "Turns a pasted player list into balanced pickup teams in one click, evened out by position and skill.",
+    "longDescription": "A client-side Next.js and TypeScript app. A constraint-based balancer spreads positions and 1-5 skill ratings across teams, so sides are even on paper, not just on headcount.\n\nResults reshuffle instantly and export as a shareable link or an image. No backend, deployed on Vercel.",
+    "featuredImage": "/media/projects/footy-teams-featured.png",
+    "images": [
+      "/media/projects/page-images/footy-teams-1.png",
+      "/media/projects/page-images/footy-teams-2.png"
+    ],
+    "live": "https://footyteams.vercel.app/",
+    "github": "https://github.com/oviematthew/footyteams",
+    "featured": true
+  },
+  {
+    "name": "Realtor Block",
+    "slug": "realtor-block",
+    "type": "web",
+    "jobType": "Hobby",
+    "techStack": [
+      "Next.js",
+      "Supabase",
+      "ShadCn",
+      "Tailwind CSS",
+      "Lucide React",
+      "Formik",
+      "Google Maps API",
+      "Clerk",
+      "Supabase PostgreSQL",
+      "Supabase Storage"
+    ],
+    "description": "A full-stack listings platform with map search, agent accounts and media uploads.",
+    "longDescription": "Built on the Next.js App Router. Clerk handles auth, Supabase Postgres stores listings behind row-level security so agents can only edit their own, and Supabase Storage serves the media.\n\nSearch runs on the Google Maps and Places APIs with geocoded, filterable results.",
+    "featuredImage": "/media/projects/realtor-block-featured.png",
+    "images": [
+      "/media/projects/page-images/realtor-block-1.png",
+      "/media/projects/page-images/realtor-block-2.png",
+      "/media/projects/page-images/realtor-block-3.png",
+      "/media/projects/page-images/realtor-block-4.png",
+      "/media/projects/page-images/realtor-block-5.png",
+      "/media/projects/page-images/realtor-block-6.png",
+      "/media/projects/page-images/realtor-block-7.png",
+      "/media/projects/page-images/realtor-block-8.png",
+      "/media/projects/page-images/realtor-block-9.png",
+      "/media/projects/page-images/realtor-block-10.png",
+      "/media/projects/page-images/realtor-block-11.png",
+      "/media/projects/page-images/realtor-block-12.png",
+      "/media/projects/page-images/realtor-block-13.png"
+    ],
+    "live": "https://realtor-block.vercel.app",
+    "featured": true
+  },
+  {
+    "name": "BOAS",
+    "slug": "boas",
+    "type": "web",
+    "jobType": "Full Time",
+    "techStack": [
+      "Shopify",
+      "Next.js",
+      "GraphQL",
+      "Typescript",
+      "Strapi",
+      "Liquid"
+    ],
+    "description": "Took a denim wholesaler from a Shopify theme to a headless storefront.",
+    "longDescription": "Started as the Shopify developer, owning the Liquid theme and a private Shopify app for operations the admin couldn't cover.\n\nThen transitioned the store to a headless stack with the team: Next.js on the frontend, Strapi for content and the Shopify Storefront API for catalog and checkout. Built the product pages, category listings and shared UI layer.",
+    "featuredImage": "/media/projects/boas-featured.png",
+    "images": [
+      "/media/projects/page-images/boas-1.png",
+      "/media/projects/page-images/boas-2.png"
+    ],
+    "live": "https://boas.co",
+    "featured": true
+  },
+  {
     "name": "Lizz Davies",
     "slug": "lizz-davies",
     "type": "web",
@@ -309,6 +310,35 @@
       "/media/projects/page-images/lizzdavies-4.png"
     ],
     "live": "https://lizzdavies.com",
+    "featured": true
+  },
+  {
+    "name": "Addict Wellness App",
+    "slug": "chattee-app",
+    "type": "mobile",
+    "jobType": "Hobby",
+    "techStack": [
+      "React Native",
+      "Firebase",
+      "Firestore",
+      "Gifted Chat",
+      "Firebase Auth",
+      "TailwindCSS",
+      "Headless UI"
+    ],
+    "description": "A recovery support app built around real-time chat and community.",
+    "longDescription": "A React Native app with Firebase Auth and Firestore. The data model is designed around low-latency messaging and community threads, with Gifted Chat powering the conversation UI.",
+    "featuredImage": "/media/projects/chatee-featured.png",
+    "images": [
+      "/media/projects/page-images/chattee-1.png",
+      "/media/projects/page-images/chattee-2.png",
+      "/media/projects/page-images/chattee-3.png",
+      "/media/projects/page-images/chattee-4.png",
+      "/media/projects/page-images/chattee-5.png",
+      "/media/projects/page-images/chattee-7.png",
+      "/media/projects/page-images/chattee-6.gif"
+    ],
+    "live": "https://github.com/oviematthew/chattee",
     "featured": true
   }
 ]
