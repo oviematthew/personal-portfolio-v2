@@ -143,6 +143,7 @@
       "One shortcut opens Keepsy from any app",
       "History is stored in a plain clips.json file, with copy-ready commands to find it"
     ],
+    "live": "https://keepsy-sandy.vercel.app/",
     "github": "https://github.com/oviematthew/keepsy"
   },
   {
