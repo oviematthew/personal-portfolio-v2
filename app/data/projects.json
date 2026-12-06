@@ -1,5 +1,89 @@
 [
   {
+    "name": "Spruce",
+    "slug": "spruce",
+    "type": "desktop",
+    "jobType": "Solo build",
+    "techStack": [
+      "Electron",
+      "JavaScript",
+      "Next.js",
+      "TypeScript",
+      "Cloudflare Workers",
+      "Firebase Firestore",
+      "Polar",
+      "GitHub Actions",
+      "Resend"
+    ],
+    "description": "A Mac and Windows cleaner you pay for once. It clears junk, finds malware and shows which apps can see and hear you, and I built the app, the store, the licensing and the release pipeline myself.",
+    "longDescription": "Spruce started with a small annoyance: every PC cleaner I looked at wanted a monthly fee to do the same job it did last month. So I built one that costs $19.99 once, with every feature included, no tiers and no account. There's no free trial either. A 14-day money-back guarantee takes its place, and a license covers two computers.\n\nThe desktop app is Electron with plain JavaScript and no build step. It has a scanner for each kind of mess: system junk, browser caches, developer junk like old node_modules and build folders, large and old files, duplicates, a space map, an uninstaller that also cleans up leftovers, and startup items. On top of those sit a malware check, a privacy check that shows which apps can use your camera and microphone, and a performance view with a live menu bar monitor and an internet speed test.\n\nThe part I spent the most time on is making a cleaning app safe, since that's where the category has a bad reputation. Every removal goes through one file that decides what's allowed. Only things inside your own folders can be touched, places like Keychains, Mail, Messages and Photos are locked off, and everything goes to the Trash or Recycle Bin, never straight to deletion. Big files, duplicates and history are never preselected, so nothing leaves until you've looked at it and said yes.\n\nThe rest of the project is the business around the app. The website is Next.js running on Cloudflare Workers, with Polar handling checkout and license keys, Firestore holding installs and bug reports, and Resend sending the welcome and support emails. Installers live in private GitHub releases and are only handed out through signed links after a payment is confirmed. The landing page includes a playable copy of the app built from made-up files, so people can try every screen before they pay, and nothing on their own computer is read or changed.\n\nThe code is in a private repository because it's a paid product, so the live site is the best way to see it.",
+    "featuredImage": "/media/projects/spruce-featured.png",
+    "featuresTitle": "How it works",
+    "features": [
+      {
+        "title": "What it cleans",
+        "items": [
+          "Separate scanners cover system junk, browsers, developer junk, large and old files, duplicates, a space map, an app uninstaller with leftover cleanup and startup items. Smart Scan runs the cleaning ones together and shows what it found before anything moves.",
+          "Insights and a dashboard turn the numbers into plain answers: what's taking the space, which apps haven't been opened in a while, and how the disk, memory, battery and network are doing right now.",
+          "A menu bar monitor drops down from the Spruce icon (the system tray on Windows) with live CPU, memory, disk and network. It only measures while it's open, so it doesn't become the thing slowing your computer down.",
+          "The speed test uses Cloudflare's public test and sends nothing about you or your files. It stops early on very fast connections to keep data use down."
+        ]
+      },
+      {
+        "title": "Safety first",
+        "items": [
+          "One file, safety.js, decides what can be removed, and every scanner and the cleaner have to go through it. I wrote the rules strictly on purpose: your home folder and the temp folder are allowed, and credentials and personal data folders are not.",
+          "Removed items go to the Trash or Recycle Bin, so a mistake is one drag away from fixed. Nothing is ever deleted outright.",
+          "The malware check looks for known families by the files they leave behind, plus adware names and the tricks malware uses to hide. I only use publicly documented indicators, because a rule that flags something harmless costs trust.",
+          "Anything it removes goes into a quarantine first. Each item records the steps taken, so it can be put back exactly as it was, or deleted for good. Items that need admin rights are batched into a single password prompt."
+        ]
+      },
+      {
+        "title": "Licensing without a login",
+        "items": [
+          "Buying goes through Polar, which sends a license key by email. Activating the key makes the server return a token signed with an Ed25519 private key. The app checks that signature against a public key bundled with it, so editing a file on disk can't unlock it.",
+          "Each key works on two computers. A computer re-checks at launch and twice a day, and the server confirms with Polar once a day, so a refund or chargeback locks the app. Licensed copies keep working offline in between.",
+          "The app only ever talks to my website. Firebase, Polar and GitHub credentials stay on the server, and the license signing key lives in two places: a password manager and Cloudflare's secrets."
+        ]
+      },
+      {
+        "title": "Downloads and updates",
+        "items": [
+          "There's no public download link. After paying, Polar sends the buyer to a page that checks the payment, then swaps the address for a lasting signed link. The same link comes in the welcome email, so Spruce can be downloaded again any time.",
+          "Pushing a version tag starts GitHub Actions, which builds the Mac installers (Apple chip and Intel) and the Windows one, runs the tests on both systems, and publishes the release only if everything passes. The tag has to match the version in package.json or the run stops.",
+          "Spruce checks for updates at launch, every six hours, and when the computer wakes. The website verifies the license and fetches the files from the newest published release in the private repo. One click on Update now downloads, installs and reopens the app. A Mac copy that can't replace itself opens the new .dmg instead.",
+          "Because the newest published release is what everyone gets, pulling back a bad update is just unpublishing it."
+        ]
+      },
+      {
+        "title": "Running the business side",
+        "items": [
+          "A password-protected admin dashboard lets me search buyers by email, name, key or order, resend a purchase email, replace a download link, free up a computer, change the computer limit, issue a refund and keep notes. It also shows installs, sales, an activity log and a setup check that warns me if a Polar permission is missing.",
+          "Bug reports are sent from inside the app, land in the dashboard, and email me. The person who sent one gets a thank-you, at most once a day per address.",
+          "Visits are counted with Umami, with no cookies and no outside script on the page. The site sends the counts itself, along with demo-used, buy-click and download events.",
+          "The site's own data page lists exactly what the app sends: an anonymous computer ID, system details, the version, and the key. Scanning and cleaning happen on the computer, and file names and contents never leave it."
+        ]
+      }
+    ],
+    "images": [
+      "/media/projects/page-images/spruce-1.png",
+      "/media/projects/page-images/spruce-2.png",
+      "/media/projects/page-images/spruce-3.png",
+      "/media/projects/page-images/spruce-4.png",
+      "/media/projects/page-images/spruce-5.png",
+      "/media/projects/page-images/spruce-6.png"
+    ],
+    "imageCaptions": [
+      "The landing page, with a playable copy of the app below the headline. Every section works, and the files in it are made up",
+      "The feature explorer: each scanner has its own page, and the malware check explains in plain words why each item was flagged",
+      "A savings calculator on the site that compares a monthly subscription cleaner with a single $19.99 payment",
+      "The \"careful by design\" section: Trash instead of delete, locked-off personal data, nothing preselected, and undo for startup items",
+      "One price, no tiers, and a side-by-side with a subscription cleaner",
+      "What the app collects, written out on the homepage in four short cards"
+    ],
+    "live": "https://spruceclean.app/"
+  },
+  {
     "name": "From Ashes",
     "slug": "from-ashes",
     "type": "web",
@@ -230,44 +314,6 @@
     ],
     "live": "https://footyteams.vercel.app/",
     "github": "https://github.com/oviematthew/footyteams",
-    "featured": true
-  },
-  {
-    "name": "Realtor Block",
-    "slug": "realtor-block",
-    "type": "web",
-    "jobType": "Hobby",
-    "techStack": [
-      "Next.js",
-      "Supabase",
-      "ShadCn",
-      "Tailwind CSS",
-      "Lucide React",
-      "Formik",
-      "Google Maps API",
-      "Clerk",
-      "Supabase PostgreSQL",
-      "Supabase Storage"
-    ],
-    "description": "A full-stack listings platform with map search, agent accounts and media uploads.",
-    "longDescription": "Built on the Next.js App Router. Clerk handles auth, Supabase Postgres stores listings behind row-level security so agents can only edit their own, and Supabase Storage serves the media.\n\nSearch runs on the Google Maps and Places APIs with geocoded, filterable results.",
-    "featuredImage": "/media/projects/realtor-block-featured.png",
-    "images": [
-      "/media/projects/page-images/realtor-block-1.png",
-      "/media/projects/page-images/realtor-block-2.png",
-      "/media/projects/page-images/realtor-block-3.png",
-      "/media/projects/page-images/realtor-block-4.png",
-      "/media/projects/page-images/realtor-block-5.png",
-      "/media/projects/page-images/realtor-block-6.png",
-      "/media/projects/page-images/realtor-block-7.png",
-      "/media/projects/page-images/realtor-block-8.png",
-      "/media/projects/page-images/realtor-block-9.png",
-      "/media/projects/page-images/realtor-block-10.png",
-      "/media/projects/page-images/realtor-block-11.png",
-      "/media/projects/page-images/realtor-block-12.png",
-      "/media/projects/page-images/realtor-block-13.png"
-    ],
-    "live": "https://realtor-block.vercel.app",
     "featured": true
   },
   {

@@ -10,11 +10,11 @@
 
 ## Selected work
 
+- [Spruce](https://oviematthew.com/project/spruce): Mac and Windows cleaner sold for a one-time $19.99. Junk, duplicates, malware and privacy checks, with a store, license keys, private downloads and one-click updates built around it. Electron, Next.js on Cloudflare Workers, Firestore, Polar and GitHub Actions.
 - [From Ashes](https://oviematthew.com/project/from-ashes): Story-driven open-world game in the browser. Three.js, Supabase, Azure Speech and Blender MCP. 30 chapters, a voiced cast, an economy of copper and shillings, fights, cars, side hustles, Ayo, an owambe with a live synthesised band, accounts, cloud saves and a Stripe shop.
 - [Keepsy](https://oviematthew.com/project/keepsy): Clipboard history app for Mac and Windows that saves everything you copy to a local JSON file, opened with one shortcut. Electron, with a Next.js landing page and GitHub Actions release builds.
 - [Bedge Pictures](https://oviematthew.com/project/bedge-pictures): Wedding photography site with a headless WooCommerce storefront (ISR product pages, cart handoff to WooCommerce checkout), a markdown blog and spam-protected contact form. Next.js, GSAP.
 - [Footy Teams](https://oviematthew.com/project/footy-teams): Web app that builds balanced pickup football teams from a pasted player list. Next.js, TypeScript, Tailwind CSS.
-- [Realtor Block](https://oviematthew.com/project/realtor-block): Real estate listings platform with map search and agent accounts. Next.js, Supabase, Clerk, Google Maps API.
 - [BOAS](https://oviematthew.com/project/boas): Denim wholesale storefront, migrated from Shopify Liquid to headless Next.js with Strapi.
 - [Lizz Davies](https://oviematthew.com/project/lizz-davies): Bridal and occasion hairstylist site rebuilt from WordPress to Next.js.
 - [Addict Wellness App](https://oviematthew.com/project/chattee-app): Recovery support app concept with real-time chat and community. React Native, Firebase.
