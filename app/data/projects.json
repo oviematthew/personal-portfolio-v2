@@ -15,53 +15,30 @@
       "GitHub Actions",
       "Resend"
     ],
-    "description": "A Mac and Windows cleaner you pay for once. It clears junk, finds malware and shows which apps can see and hear you, and I built the app, the store, the licensing and the release pipeline myself.",
-    "longDescription": "Spruce started with a small annoyance: every PC cleaner I looked at wanted a monthly fee to do the same job it did last month. So I built one that costs $19.99 once, with every feature included, no tiers and no account. There's no free trial either. A 14-day money-back guarantee takes its place, and a license covers two computers.\n\nThe desktop app is Electron with plain JavaScript and no build step. It has a scanner for each kind of mess: system junk, browser caches, developer junk like old node_modules and build folders, large and old files, duplicates, a space map, an uninstaller that also cleans up leftovers, and startup items. On top of those sit a malware check, a privacy check that shows which apps can use your camera and microphone, and a performance view with a live menu bar monitor and an internet speed test.\n\nThe part I spent the most time on is making a cleaning app safe, since that's where the category has a bad reputation. Every removal goes through one file that decides what's allowed. Only things inside your own folders can be touched, places like Keychains, Mail, Messages and Photos are locked off, and everything goes to the Trash or Recycle Bin, never straight to deletion. Big files, duplicates and history are never preselected, so nothing leaves until you've looked at it and said yes.\n\nThe rest of the project is the business around the app. The website is Next.js running on Cloudflare Workers, with Polar handling checkout and license keys, Firestore holding installs and bug reports, and Resend sending the welcome and support emails. Installers live in private GitHub releases and are only handed out through signed links after a payment is confirmed. The landing page includes a playable copy of the app built from made-up files, so people can try every screen before they pay, and nothing on their own computer is read or changed.\n\nThe code is in a private repository because it's a paid product, so the live site is the best way to see it.",
+    "description": "A Mac and Windows cleaner you pay for once: junk, duplicates, malware and privacy checks, with the store, licensing and release pipeline built around it.",
+    "longDescription": "Spruce is a Mac and Windows cleaner sold for a one-time $19.99, with no subscription. The desktop app is Electron with plain JavaScript. It has scanners for system junk, browsers, developer junk, large and old files, duplicates, apps and startup items, plus a malware check, a privacy check and a performance monitor. Everything it removes goes to the Trash, and a single safety module decides what it may touch.\n\nThe website is Next.js and TypeScript on Cloudflare Workers. Polar handles checkout and license keys, Firestore stores installs and bug reports, and Resend sends the emails. GitHub Actions builds and tests the Mac and Windows installers on every tagged release.",
     "featuredImage": "/media/projects/spruce-featured.png",
-    "featuresTitle": "How it works",
+    "featuresTitle": "Under the hood",
     "features": [
       {
-        "title": "What it cleans",
+        "title": "Desktop app",
         "items": [
-          "Separate scanners cover system junk, browsers, developer junk, large and old files, duplicates, a space map, an app uninstaller with leftover cleanup and startup items. Smart Scan runs the cleaning ones together and shows what it found before anything moves.",
-          "Insights and a dashboard turn the numbers into plain answers: what's taking the space, which apps haven't been opened in a while, and how the disk, memory, battery and network are doing right now.",
-          "A menu bar monitor drops down from the Spruce icon (the system tray on Windows) with live CPU, memory, disk and network. It only measures while it's open, so it doesn't become the thing slowing your computer down.",
-          "The speed test uses Cloudflare's public test and sends nothing about you or your files. It stops early on very fast connections to keep data use down."
+          "Electron, plain JavaScript, no build step. Every removal goes through one safety module that limits it to the user's own folders and sends files to the Trash.",
+          "The malware check matches publicly documented indicators and moves anything it finds into a quarantine that can be restored."
         ]
       },
       {
-        "title": "Safety first",
+        "title": "Licensing",
         "items": [
-          "One file, safety.js, decides what can be removed, and every scanner and the cleaner have to go through it. I wrote the rules strictly on purpose: your home folder and the temp folder are allowed, and credentials and personal data folders are not.",
-          "Removed items go to the Trash or Recycle Bin, so a mistake is one drag away from fixed. Nothing is ever deleted outright.",
-          "The malware check looks for known families by the files they leave behind, plus adware names and the tricks malware uses to hide. I only use publicly documented indicators, because a rule that flags something harmless costs trust.",
-          "Anything it removes goes into a quarantine first. Each item records the steps taken, so it can be put back exactly as it was, or deleted for good. Items that need admin rights are batched into a single password prompt."
+          "Polar issues the keys. The server signs a license token with Ed25519 and the app verifies it with a bundled public key, so the app can't be unlocked by editing files.",
+          "Computers check in at launch and twice a day, so a refund locks the app."
         ]
       },
       {
-        "title": "Licensing without a login",
+        "title": "Website and releases",
         "items": [
-          "Buying goes through Polar, which sends a license key by email. Activating the key makes the server return a token signed with an Ed25519 private key. The app checks that signature against a public key bundled with it, so editing a file on disk can't unlock it.",
-          "Each key works on two computers. A computer re-checks at launch and twice a day, and the server confirms with Polar once a day, so a refund or chargeback locks the app. Licensed copies keep working offline in between.",
-          "The app only ever talks to my website. Firebase, Polar and GitHub credentials stay on the server, and the license signing key lives in two places: a password manager and Cloudflare's secrets."
-        ]
-      },
-      {
-        "title": "Downloads and updates",
-        "items": [
-          "There's no public download link. After paying, Polar sends the buyer to a page that checks the payment, then swaps the address for a lasting signed link. The same link comes in the welcome email, so Spruce can be downloaded again any time.",
-          "Pushing a version tag starts GitHub Actions, which builds the Mac installers (Apple chip and Intel) and the Windows one, runs the tests on both systems, and publishes the release only if everything passes. The tag has to match the version in package.json or the run stops.",
-          "Spruce checks for updates at launch, every six hours, and when the computer wakes. The website verifies the license and fetches the files from the newest published release in the private repo. One click on Update now downloads, installs and reopens the app. A Mac copy that can't replace itself opens the new .dmg instead.",
-          "Because the newest published release is what everyone gets, pulling back a bad update is just unpublishing it."
-        ]
-      },
-      {
-        "title": "Running the business side",
-        "items": [
-          "A password-protected admin dashboard lets me search buyers by email, name, key or order, resend a purchase email, replace a download link, free up a computer, change the computer limit, issue a refund and keep notes. It also shows installs, sales, an activity log and a setup check that warns me if a Polar permission is missing.",
-          "Bug reports are sent from inside the app, land in the dashboard, and email me. The person who sent one gets a thank-you, at most once a day per address.",
-          "Visits are counted with Umami, with no cookies and no outside script on the page. The site sends the counts itself, along with demo-used, buy-click and download events.",
-          "The site's own data page lists exactly what the app sends: an anonymous computer ID, system details, the version, and the key. Scanning and cleaning happen on the computer, and file names and contents never leave it."
+          "Next.js on Cloudflare Workers with Firestore, an admin dashboard, and a playable demo of the app on the landing page.",
+          "GitHub Actions builds both installers from a version tag and publishes only if the tests pass. Installers sit in a private release and are served through signed links, and the app updates itself from the same release."
         ]
       }
     ],
@@ -74,12 +51,12 @@
       "/media/projects/page-images/spruce-6.png"
     ],
     "imageCaptions": [
-      "The landing page, with a playable copy of the app below the headline. Every section works, and the files in it are made up",
-      "The feature explorer: each scanner has its own page, and the malware check explains in plain words why each item was flagged",
-      "A savings calculator on the site that compares a monthly subscription cleaner with a single $19.99 payment",
-      "The \"careful by design\" section: Trash instead of delete, locked-off personal data, nothing preselected, and undo for startup items",
-      "One price, no tiers, and a side-by-side with a subscription cleaner",
-      "What the app collects, written out on the homepage in four short cards"
+      "Landing page with a playable demo of the app",
+      "Feature explorer and the malware check",
+      "Savings calculator",
+      "Safety by design",
+      "Pricing",
+      "What the app collects"
     ],
     "live": "https://spruceclean.app/"
   },
@@ -99,82 +76,31 @@
       "JavaScript"
     ],
     "description": "A story-driven open-world game that runs in the browser. A living three.js city, a voiced cast, 30 chapters and a town full of things to do between them.",
-    "longDescription": "You play Kayo, who escaped when a private army burned his village, and now works a scrapyard in Port Sable while searching for his lost sister. The game is built from scratch on three.js: a living town with a day and night cycle, weather, cars, animals and a fully voiced cast.\n\nI designed it the way I design product: a core loop that teaches itself, progression that rewards curiosity, and the systems around it (accounts, cloud saves, a real shop, an admin dashboard) that make it something people can actually play and a team can actually run.",
+    "longDescription": "A story-driven open-world game that runs in the browser. You play Kayo, working a scrapyard in Port Sable while searching for his lost sister.\n\nBuilt from scratch on three.js with Vite and JavaScript. Supabase handles accounts and cloud saves, Stripe handles the shop, Azure Speech voices the cast, and models are built in Blender through an AI assistant over MCP.",
     "featuredImage": "/media/projects/from-ashes/featured.jpg",
     "gif": "/media/projects/from-ashes/gameplay.gif",
     "features": [
       {
-        "title": "Core loop and economy",
+        "title": "Game engine",
         "items": [
-          "Copper coils are scattered across the yard, and some sit on piles and roofs only a climber can reach. Collect them, carry them, then sell to Mama Efe at her table for shillings.",
-          "Shillings fund everything: outfits, vehicle repairs at Tobi's workshop and a pocket that gets lighter if Kayo is knocked out.",
-          "A rival, Dayo, races Kayo for the most copper. Whoever delivers more gets paid first, and beating him earns a secret bonus. He can be fought too.",
-          "Side hustles feed the same economy: catch chickens by creeping up on them (sprinting scares them off), then roast, eat or sell them. Up to four birds show in Kayo's hands."
+          "A three.js town with a day and night cycle, weather, driveable cars and animals, using LODs, a frame-rate cap and render-scale settings.",
+          "Chapters are lists of steps that read live game state, so the current objective follows what the player has done.",
+          "Music is synthesised in the browser with Web Audio, including a live band in three styles."
         ]
       },
       {
-        "title": "Missions and guidance",
+        "title": "Backend and live ops",
         "items": [
-          "Every chapter is a list of steps that read live game state. The first unfinished step becomes the current objective, so the story reacts to what the player has actually done.",
-          "An objective card shows the chapter, the goal, a contextual hint and the distance to the target, and flashes when a new objective starts.",
-          "Guidance is layered: a minimap and full map, waypoints, route arrows painted on the ground and on-screen markers. Each can be switched off.",
-          "Prompts adapt to the input device. Keyboard players see key hints, touch players get a thumb stick and action buttons.",
-          "A mission-complete banner shows what was earned. Checkpoints save progress, and getting caught by a patrol sends you back to the last one."
+          "Accounts and saves run offline in the browser or on Supabase behind one shared API, and guest progress moves to the account on sign-in.",
+          "Stripe checkout for the shop, with prices looked up on the server by item id.",
+          "An admin dashboard shows live players, revenue and bug reports, with separate dev and live databases."
         ]
       },
       {
-        "title": "Body and progression",
+        "title": "Assets and accessibility",
         "items": [
-          "Health and stamina bars with real consequences. Running, jumping and fighting drain stamina, and at zero Kayo is spent and breathing hard. Food heals, and a knockout costs shillings.",
-          "A local gym, the Iron Yard, has a cement barbell and iron dumbbells. Each session costs stamina and the muscles need rest before the next one. Strength levels 1 to 5 make punches and the machete hit harder.",
-          "Weapons are unlocked by the story, not bought: a machete for catching the thief, then a Dane gun in Chapter 3. A weapon wheel (Tab, the mouse wheel or 1 to 3) swaps between hands, machete and gun, and H holsters.",
-          "Aiming is a skill. Right click to aim over the shoulder, hold Shift to steady your breath, and the damage you deal is shown on every hit."
-        ]
-      },
-      {
-        "title": "Challenge systems",
-        "items": [
-          "Stealth at the Harbour Gate: guards patrol with torches whose light shows on the ground, crouching halves how far you are seen, and a stealth meter tracks suspicion. Running is loud and a caught counter tracks your mistakes.",
-          "Fist fights with punch, block and dodge. Crowds gather around a brawl.",
-          "Cars can be driven, hotwired or have their locks picked, and owners chase you down. A mechanic's workshop repairs dents and broken glass for a price.",
-          "Chases are tuned so they stay fair: the thief tires after a few seconds, so he is catchable but never easy."
-        ]
-      },
-      {
-        "title": "Life in Port Sable",
-        "items": [
-          "Four side hustles for small money: pure water rounds, okada deliveries against the clock, danfo conductor runs and a timing game at the suya grill.",
-          "Ayo Olopon with Baba Ilori: a full 12-pit board game with an AI opponent. Every win unlocks one of eight stories about Nkaro and Odara.",
-          "An owambe party every evening, with a live band synthesised in the browser in three styles (highlife, afrobeat and fuji). Spray money, or dance to the beat in a rhythm game.",
-          "The Harbour Lights bar at night: Whot, pool and darts for stakes, plus a rumour seller. Radio Nkaro 88.4 plays the same original music in cars, between story-linked news bulletins.",
-          "Respect works as a reputation: greeting elders and helping people earns it, and it moves market prices by roughly 15 to 20 percent. Cowrie shells and old photographs of Odara reward exploring.",
-          "Timed keke and okada routes with bronze, silver and gold medals, the Iron Yard sparring ladder, cars and a house to buy, and a five-a-side football pitch Kayo can join."
-        ]
-      },
-      {
-        "title": "A world that reacts",
-        "items": [
-          "Townspeople have jobs, moods, rumours, routines and a three-step relationship meter with Kayo. Befriend someone and they start sharing rumours.",
-          "Each stranger speaks in the accent of where they are from (Nigerian, Kenyan, Tanzanian and South African), keeps one voice through a whole conversation, and is voiced from a generated cast of 24 voices.",
-          "Day and night run on a configurable clock from 10 to 80 minutes, with rain, thunder and wet skin. The radio, music and ambience change with the time.",
-          "Dogs, cats and goats are single sculpted bodies with a lighter version used at a distance, and lizards and birds share the yard."
-        ]
-      },
-      {
-        "title": "Meta game and live ops",
-        "items": [
-          "Accounts, saves and friends work offline in the browser or on Supabase, behind one shared API. Progress made as a guest moves to the account on first sign-in, and guests get a free-roam taste of the game with a prompt to sign up.",
-          "A shop sells outfits, vehicles and shilling packs. Real-money purchases go through Stripe checkout, and prices are looked up on the server by item id so they cannot be changed from the browser.",
-          "An admin dashboard shows who is playing right now, money coming in and bug reports sent from the pause menu, with separate dev and live databases and a demo mode.",
-          "A built-in story tab holds the chapter outline, the cast and the status of every system, so the writing and the game live in one place."
-        ]
-      },
-      {
-        "title": "Engineering and accessibility",
-        "items": [
-          "Performance is a feature: LODs for people and animals, a frame-rate cap, render-scale and shadow settings, an FPS and draw-call overlay, and a real loading bar. Asset work cut about 11 MB from the first load, for example a 6.7 MB character file shrank to 0.3 MB.",
-          "Models are built in Blender, driven by an AI assistant over MCP, and exported as compressed GLB files.",
-          "Accessibility is built in: ARIA meters for health and stamina, live regions for objectives and toasts, subtitles for all dialogue, keyboard and touch controls and a full controls reference in the pause menu."
+          "Models are exported as compressed GLB files. Asset work cut about 11 MB from the first load.",
+          "ARIA meters and live regions, subtitles for all dialogue, and keyboard and touch controls."
         ]
       }
     ],
@@ -186,11 +112,11 @@
       "/media/projects/from-ashes/fa-5.jpg"
     ],
     "imageCaptions": [
-      "Kayo in Mama Efe's scrapyard in afternoon light: cash, health and stamina, an objective card with distance, a minimap and the clock.",
-      "A street fight with Ineza, a boxer-style opponent: damage numbers, a Blocked callout, a red hurt screen and a crowd watching.",
-      "Pool for 20 against Tunde at the Harbour Lights bar, with an aim line and hold-to-shoot power.",
-      "Ayo with Baba Ilori under the tree: a 12-pit board where every win earns a story about Nkaro and Odara.",
-      "Driving the keke on a timed route: speed, vehicle health, a split timer and a ring to drive through."
+      "The scrapyard, with the objective card and minimap",
+      "A street fight",
+      "Pool at the Harbour Lights bar",
+      "Ayo, a 12-pit board game",
+      "Driving the keke on a timed route"
     ],
     "video": {
       "webm": "/media/projects/from-ashes/gameplay.webm"
@@ -209,7 +135,7 @@
       "GitHub Actions"
     ],
     "description": "Clipboard history for Mac and Windows. Everything you copy is saved to a local file, one shortcut away.",
-    "longDescription": "Keepsy sits in the menu bar or system tray and saves everything you copy to a plain JSON file on your computer. It opens as a native window with the system's close, minimize and expand buttons, and closing it keeps Keepsy running in the background. Press ⌘⇧V (Ctrl+Shift+V on Windows) in any app to search your history, then copy something again. No account, no cloud.\n\nIt recognises what you copied: colors show a swatch, links stay clickable, and code and JSON keep their formatting. Pinned clips stay at the top and never get cleared, and any clip can be deleted from the list, with a confirmation you can switch off in settings. A folder button shows where the history file lives, and a settings view shows the current version, checks for updates and lists every shortcut. Light and dark themes follow your system setting, or you can choose one from the window or the menu bar. GitHub Actions builds the .dmg and .exe on every tagged release, and a Next.js landing page with a live in-browser demo links straight to the latest downloads.",
+    "longDescription": "Keepsy is a clipboard history app for Mac and Windows. It lives in the menu bar or system tray, saves everything you copy to a plain JSON file on your computer, and opens from any app with one shortcut.\n\nBuilt with Electron and plain JavaScript. It detects links, colors, code and JSON, supports pinning, and follows the system light or dark theme. GitHub Actions builds the .dmg and .exe on every tagged release, and a Next.js landing page with a live demo links to the downloads.",
     "featuredImage": "/media/projects/keepsy-featured.png",
     "images": [
       "/media/projects/page-images/keepsy-1.png",
@@ -220,12 +146,12 @@
       "/media/projects/page-images/keepsy-5.png"
     ],
     "imageCaptions": [
-      "Dark and light themes in a native window, with delete, history file and settings buttons",
-      "Deleting a clip asks first, and a switch in settings turns the question off",
-      "Landing page in dark mode, with a live demo of the app: copy any text on the page and it appears in the window",
+      "Dark and light themes",
+      "Delete confirmation, with a setting to turn it off",
+      "Landing page with a live demo",
       "The same page in light mode",
-      "One shortcut opens Keepsy from any app",
-      "History is stored in a plain clips.json file, with copy-ready commands to find it"
+      "One shortcut opens it from any app",
+      "History is a plain clips.json file"
     ],
     "live": "https://keepsy-sandy.vercel.app/",
     "github": "https://github.com/oviematthew/keepsy"
@@ -247,7 +173,7 @@
       "Playwright"
     ],
     "description": "A wedding photography studio site, redesigned and rebuilt in Next.js, with a headless WooCommerce storefront for its digital products.",
-    "longDescription": "A full redesign and Next.js App Router rebuild of a wedding photography studio site: server-rendered pages and metadata for SEO, Markdown-driven wedding stories, a reCAPTCHA-protected contact flow and WebP media for sub-second loads.\n\nThe shop used to live on its own WooCommerce subdomain. I rebuilt it as a headless storefront inside the main site. Products come from the WooCommerce Store API and are statically generated with ISR that refreshes every five minutes, so the catalogue stays fast and current without a redeploy. Customers browse and build a cart on the main site, then hand off to the existing WooCommerce checkout to pay, so payments, taxes and order emails stay where the studio already manages them.\n\nAround it sit product pages with an image gallery, a slide-out cart drawer, account sign-in that carries customers into checkout already logged in, and GSAP motion throughout.",
+    "longDescription": "A redesign and Next.js App Router rebuild of a wedding photography studio's site, with Markdown-driven wedding stories, a reCAPTCHA-protected contact form and WebP media.\n\nThe shop is a headless WooCommerce storefront inside the main site. Products come from the WooCommerce Store API and are statically generated with ISR every five minutes. Customers build a cart on the site, then hand off to the existing WooCommerce checkout. GSAP handles the motion.",
     "featuredImage": "/media/projects/bedge-redesign-featured.png",
     "images": [
       "/media/projects/page-images/bedge-redesign-1.png",
@@ -264,34 +190,32 @@
       {
         "title": "Headless catalogue",
         "items": [
-          "Products, prices, images and variations are read server-side from the public WooCommerce Store API, so no API keys ever reach the browser.",
-          "Product pages are pre-rendered and revalidated every five minutes (ISR). A price change in WordPress shows up on the site within minutes, with no rebuild.",
-          "The shop page adds category filters and sorting on top of the same cached data."
+          "Products are read server-side from the public WooCommerce Store API, so no keys reach the browser.",
+          "Product pages are pre-rendered and revalidated every five minutes with ISR."
         ]
       },
       {
-        "title": "Cart and checkout handoff",
+        "title": "Cart and checkout",
         "items": [
-          "The cart lives in the browser, with a slide-out drawer and a full cart page, so adding and editing items is instant.",
-          "At checkout the cart is passed to WooCommerce as a checkout link, which rebuilds it on the store and drops the customer straight onto the existing checkout.",
-          "If checkout fails, the cart is kept as a backup so the customer can restore it instead of starting over."
+          "The cart lives in the browser and is passed to WooCommerce as a checkout link.",
+          "A failed checkout keeps the cart so it can be restored."
         ]
       },
       {
         "title": "Accounts",
         "items": [
-          "Customers sign in or register on the main site. A small WordPress plugin exposes secured endpoints, and the Next.js side keeps a signed session cookie.",
-          "Signed one-time links carry a logged-in customer into WooCommerce checkout and their orders without a second login."
+          "A small WordPress plugin exposes secured endpoints, and Next.js keeps a signed session cookie.",
+          "Signed one-time links carry a logged-in customer into checkout without a second login."
         ]
       }
     ],
     "imageCaptions": [
-      "The redesigned home page in light mode.",
-      "The home page in dark mode.",
-      "The headless shop: WooCommerce products rendered in Next.js.",
-      "A product page with its image gallery and add-to-cart.",
-      "The slide-out cart drawer, ready to hand off to WooCommerce checkout.",
-      "The shop on mobile."
+      "Home page, light mode",
+      "Home page, dark mode",
+      "The headless shop",
+      "Product page",
+      "Slide-out cart",
+      "The shop on mobile"
     ],
     "galleryPreview": 4
   },
