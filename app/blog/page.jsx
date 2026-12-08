@@ -5,7 +5,7 @@ import BlogGrid from "../components/BlogGrid";
 export const metadata = {
   title: "Writing | Matthew Ovie Enamuotor",
   description:
-    "Technical writing on frontend, mobile, and AI tooling from things I come across on my software journey.",
+    "Technical writing on web, mobile app development, mobile, and AI tooling from things I come across on my software journey.",
 };
 
 export default function Blog() {

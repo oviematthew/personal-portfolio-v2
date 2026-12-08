@@ -5,7 +5,7 @@ import { motion, useReducedMotion } from "motion/react";
 
 const GROUPS = [
   {
-    name: "Frontend",
+    name: "Web",
     items: ["React", "Next.js", "Vue", "TypeScript", "JavaScript", "Tailwind CSS", "Sass", "shadcn/ui", "Motion", "GSAP", "Three.js", "Accessibility (WCAG)"],
   },
   { name: "Mobile", items: ["React Native", "Expo", "Swift", "Kotlin", "Java"] },
