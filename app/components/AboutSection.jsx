@@ -23,7 +23,7 @@ export default function AboutSection() {
 
         <Reveal delay={0.05}>
           <p>
-            Now a frontend developer at <L href="https://rentsync.com">Rentsync</L>, building web applications for the
+            Now a web developer at <L href="https://rentsync.com">Rentsync</L>, building web applications for the
             real estate industry. My toolkit spans React, Next.js and Vue on the web, and React Native, Swift and Kotlin
             on mobile.
             Before that, five years of <L href="https://anomalitech.com">freelancing</L>: 200+ websites for 130+ clients
